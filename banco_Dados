@@ -1,0 +1,221 @@
+-- ==========================
+-- PASSO 1 — CRIANDO O BANCO
+-- ==========================
+CREATE DATABASE biblioteca;
+\c biblioteca;
+
+-- ==========================
+-- PASSO 2 — CRIANDO TABELAS
+-- ==========================
+
+CREATE TABLE author (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(200) NOT NULL
+);
+
+CREATE TABLE category (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(100) NOT NULL UNIQUE
+);
+
+CREATE TABLE book (
+  id SERIAL PRIMARY KEY,
+  title VARCHAR(200) NOT NULL,
+  publication_year INT,
+  author_id INT NOT NULL,
+  category_id INT NOT NULL,
+  FOREIGN KEY (author_id) REFERENCES author(id) ON DELETE CASCADE,
+  FOREIGN KEY (category_id) REFERENCES category(id) ON DELETE CASCADE
+);
+
+CREATE TABLE student (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(200) NOT NULL,
+  email VARCHAR(200) NOT NULL UNIQUE
+);
+
+CREATE TABLE loan (
+  id SERIAL PRIMARY KEY,
+  book_id INT NOT NULL,
+  student_id INT NOT NULL,
+  date_withdrawal DATE NOT NULL,
+  date_expected DATE NOT NULL,
+  date_return DATE,
+  FOREIGN KEY (book_id) REFERENCES book(id) ON DELETE CASCADE,
+  FOREIGN KEY (student_id) REFERENCES student(id) ON DELETE CASCADE
+);
+
+-- ==========================
+-- PASSO 3 — INSERINDO DADOS
+-- ==========================
+
+-- 10 autores
+INSERT INTO author (name) VALUES
+('Machado de Assis'),
+('J. K. Rowling'),
+('George Orwell'),
+('Jane Austen'),
+('Gabriel García Márquez'),
+('Isaac Asimov'),
+('Jules Verne'),
+('Clarice Lispector'),
+('Friedrich Nietzsche'),
+('Yuval Noah Harari');
+
+-- 5 categorias
+INSERT INTO category (name) VALUES
+('Romance'),
+('Fantasia'),
+('Distopia'),
+('Tecnologia'),
+('Clássico');
+
+-- 30 livros
+INSERT INTO book (title, publication_year, author_id, category_id) VALUES
+('Dom Casmurro', 1899, 1, 5),
+('Memórias Póstumas de Brás Cubas', 1881, 1, 5),
+('Harry Potter e a Pedra Filosofal', 1997, 2, 2),
+('Harry Potter e a Câmara Secreta', 1998, 2, 2),
+('1984', 1949, 3, 3),
+('A Revolução dos Bichos', 1945, 3, 3),
+('Orgulho e Preconceito', 1813, 4, 5),
+('Emma', 1815, 4, 5),
+('Cem Anos de Solidão', 1967, 5, 1),
+('O Amor nos Tempos do Cólera', 1985, 5, 1),
+('Fundação', 1951, 6, 4),
+('Eu, Robô', 1950, 6, 4),
+('20 Mil Léguas Submarinas', 1870, 7, 5),
+('Viagem ao Centro da Terra', 1864, 7, 5),
+('A Hora da Estrela', 1977, 8, 1),
+('Perto do Coração Selvagem', 1943, 8, 1),
+('Assim Falou Zaratustra', 1883, 9, 5),
+('Além do Bem e do Mal', 1886, 9, 5),
+('Sapiens', 2011, 10, 4),
+('Homo Deus', 2015, 10, 4),
+('O Pequeno Príncipe', 1943, 7, 5),
+('Modern Times', 2020, 6, 4),
+('The Fantastic Tale', 2021, 2, 2),
+('Dystopian Dreams', 2018, 3, 3),
+('Classic Tales', 2005, 1, 5),
+('Tech for Everyone', 2019, 10, 4),
+('Fantasy Worlds', 2016, 2, 2),
+('Romantic Stories', 1999, 5, 1),
+('Science and Future', 2022, 6, 4),
+('Letters from the Past', 1970, 4, 5);
+
+-- 30 alunos
+INSERT INTO student (name, email) VALUES
+('Ana Silva', 'ana.silva@example.com'),
+('Bruno Costa', 'bruno.costa@example.com'),
+('Carla Pereira', 'carla.pereira@example.com'),
+('Daniel Souza', 'daniel.souza@example.com'),
+('Eduarda Lima', 'eduarda.lima@example.com'),
+('Felipe Rocha', 'felipe.rocha@example.com'),
+('Gisele Martins', 'gisele.martins@example.com'),
+('Henrique Alves', 'henrique.alves@example.com'),
+('Isabela Nunes', 'isabela.nunes@example.com'),
+('João Carvalho', 'joao.carvalho@example.com'),
+('Karina Ramos', 'karina.ramos@example.com'),
+('Lucas Azevedo', 'lucas.azevedo@example.com'),
+('Mariana Pinto', 'mariana.pinto@example.com'),
+('Natália Castro', 'natalia.castro@example.com'),
+('Otávio Barros', 'otavio.barros@example.com'),
+('Patrícia Gomes', 'patricia.gomes@example.com'),
+('Rafael Duarte', 'rafael.duarte@example.com'),
+('Sofia Mello', 'sofia.mello@example.com'),
+('Tiago Farias', 'tiago.farias@example.com'),
+('Úrsula Rocha', 'ursula.rocha@example.com'),
+('Vitor Silva', 'vitor.silva@example.com'),
+('Wagner Dias', 'wagner.dias@example.com'),
+('Ximena Ortega', 'ximena.ortega@example.com'),
+('Yara Lopes', 'yara.lopes@example.com'),
+('Zeca Matos', 'zeca.matos@example.com'),
+('Alice Fernandes', 'alice.fernandes@example.com'),
+('Breno Teixeira', 'breno.teixeira@example.com'),
+('Cecília Moraes', 'cecilia.moraes@example.com'),
+('Diego Ribeiro', 'diego.ribeiro@example.com'),
+('Fernanda Torres', 'fernanda.torres@example.com');
+
+-- 20 empréstimos
+INSERT INTO loan (book_id, student_id, date_withdrawal, date_expected, date_return) VALUES
+(1, 1, '2025-08-01', '2025-08-15', '2025-08-14'),
+(3, 2, '2025-09-10', '2025-09-24', NULL),
+(5, 3, '2025-07-01', '2025-07-15', '2025-07-20'),
+(6, 4, '2025-09-20', '2025-10-04', NULL),
+(7, 5, '2025-06-15', '2025-06-29', '2025-06-28'),
+(8, 6, '2025-09-01', '2025-09-15', '2025-09-16'),
+(9, 7, '2025-08-10', '2025-08-24', NULL),
+(10, 8, '2025-09-05', '2025-09-19', '2025-09-19'),
+(11, 9, '2025-09-12', '2025-09-26', NULL),
+(12, 10, '2025-08-20', '2025-09-03', '2025-09-05'),
+(13, 11, '2025-07-10', '2025-07-24', '2025-07-20'),
+(14, 12, '2025-09-18', '2025-10-02', NULL),
+(15, 13, '2025-08-30', '2025-09-13', '2025-09-12'),
+(16, 14, '2025-07-01', '2025-07-15', '2025-08-01'),
+(17, 15, '2025-09-01', '2025-09-15', NULL),
+(18, 16, '2025-09-02', '2025-09-16', '2025-09-16'),
+(19, 17, '2025-08-05', '2025-08-19', '2025-08-25'),
+(20, 18, '2025-09-10', '2025-09-24', NULL),
+(21, 19, '2025-09-01', '2025-09-15', '2025-09-14'),
+(22, 20, '2025-09-15', '2025-09-29', NULL);
+
+-- ==========================
+-- PASSO 4 — CONSULTAS
+-- ==========================
+
+-- Livros + autores + categorias
+SELECT b.title, a.name AS author, c.name AS category
+FROM book b
+JOIN author a ON b.author_id = a.id
+JOIN category c ON b.category_id = c.id;
+
+-- Empréstimos detalhados
+SELECT s.name AS student, b.title AS book, l.date_withdrawal, l.date_expected, l.date_return
+FROM loan l
+JOIN student s ON l.student_id = s.id
+JOIN book b ON l.book_id = b.id;
+
+-- Empréstimos atrasados
+SELECT s.name AS student, b.title AS book, l.date_expected, l.date_return
+FROM loan l
+JOIN student s ON l.student_id = s.id
+JOIN book b ON l.book_id = b.id
+WHERE (l.date_return > l.date_expected)
+   OR (l.date_return IS NULL AND l.date_expected < CURRENT_DATE);
+
+-- Autores com mais de 1 livro
+SELECT a.name, COUNT(b.id) AS qtd_livros
+FROM author a
+JOIN book b ON b.author_id = a.id
+GROUP BY a.name
+HAVING COUNT(b.id) > 1;
+
+-- ==========================
+-- PASSO 5 — ATUALIZAÇÕES E EXCLUSÕES
+-- ==========================
+
+UPDATE book SET category_id = 5 WHERE id = 9;
+UPDATE student SET email = 'ana.nova@example.com' WHERE id = 1;
+DELETE FROM author WHERE id = 2;
+
+-- ==========================
+-- PASSO 6 — VIEW
+-- ==========================
+
+CREATE OR REPLACE VIEW vw_loans AS
+SELECT b.title, s.name AS student, l.date_expected,
+       CASE
+         WHEN l.date_return IS NULL AND l.date_expected < CURRENT_DATE THEN 'Atrasado'
+         WHEN l.date_return > l.date_expected THEN 'Atrasado'
+         ELSE 'Em dia'
+       END AS status
+FROM loan l
+JOIN book b ON l.book_id = b.id
+JOIN student s ON l.student_id = s.id;
+
+-- Consulta: quantidade de empréstimos por categoria
+SELECT c.name AS category, COUNT(l.id) AS qtd
+FROM loan l
+JOIN book b ON l.book_id = b.id
+JOIN category c ON b.category_id = c.id
+GROUP BY c.name;
